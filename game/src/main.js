@@ -75,7 +75,7 @@ function chapterTitle() {
   if (mode === "zen") return `🍃 Zen · ${chapter.name}`;
   if (mode === "hardcore") return `💀 Hardcore · ${chapter.name}`;
   if (mode === "storm") return `🌩 Mirror Storm · ${chapter.name}`;
-  return `Chapter ${chapterIndex + 1} · Book ${["I", "II", "III", "IV", "V", "VI"][chapter.book]} · ${BOOKS[chapter.book]} — ${chapter.name}`;
+  return `Chapter ${chapterIndex + 1} · Book ${["I", "II", "III", "IV", "V", "VI", "VII"][chapter.book]} · ${BOOKS[chapter.book]} — ${chapter.name}`;
 }
 
 function updateHud() {
@@ -186,15 +186,19 @@ function endChapter(won) {
     const done = Object.keys(save.stars).length;
     if (done >= 6) award("Bookworm");
     if (done >= 18) award("Halfway Hero");
-    if (done >= 36) award("Atlas Complete");
+    if (done >= 42) award("Atlas Complete");
     if (accuracy === 1) award("Perfect Page");
     if (hintsUsed === 0) award("No Hints Needed");
     if (mode !== "zen" && timeLeft >= timeTotal / 2) award("Speed Reader");
     if (stars === 3) award("Three-Star Garden");
     if (totalStars() >= 30) award("Star Collector");
     if (totalStars() >= 100) award("Century Club");
-    if (totalStars() >= 108) award("Mirror Master");
+    if (totalStars() >= 126) award("Mirror Master");
     if (chapter.book === 5) award("Glasshouse Guest");
+    if (chapter.book === 6) award("Encore!");
+    if (chapter.name === "Owl Parliament" && hintsUsed === 0) award("Owl Whisperer");
+    if (bestStreak >= 15) award("Streak ×15");
+    if (chapterIndex === CHAPTERS.length - 1 && stars === 3) award("Grand Courtier");
     if (chapterIndex === CHAPTERS.length - 1) award("Crown Bearer");
     if (mode === "daily") { award("Daily Devotee"); save.dailyDone = new Date().toDateString(); }
     if (mode === "endless") {
@@ -250,7 +254,7 @@ function openAtlas() {
     tile.className = "tile";
     const stars = save.stars[i] || 0;
     tile.innerHTML =
-      `<div class="book">BOOK ${["I", "II", "III", "IV", "V", "VI"][ch.book]} · ${i + 1}</div>` +
+      `<div class="book">BOOK ${["I", "II", "III", "IV", "V", "VI", "VII"][ch.book]} · ${i + 1}</div>` +
       `<div class="name">${ch.name}</div>` +
       `<div class="meta">${ch.diffs} diffs · ${fmtTime(ch.seconds)}</div>` +
       `<div class="stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>`;
@@ -272,8 +276,8 @@ function openTrophies() {
     grid.appendChild(div);
   }
   $("trophySummary").textContent =
-    `${save.trophies.length} of ${TROPHIES.length} trophies · ${totalStars()} of 108 stars · ` +
-    `${Object.keys(save.stars).length} of 36 chapters finished.`;
+    `${save.trophies.length} of ${TROPHIES.length} trophies · ${totalStars()} of 126 stars · ` +
+    `${Object.keys(save.stars).length} of 42 chapters finished.`;
   closeOverlays();
   $("trophyOverlay").classList.add("open");
 }
@@ -349,10 +353,10 @@ function stageShot(kind) {
     playing = false;
     openAtlas();
   } else if (kind === "deep") {
-    startChapter(35, "story");
+    startChapter(41, "story");
     found = new Set([0, 1, 2]);
     hits = 3; clicks = 3; streak = 3; score = 375;
-    timeLeft = 231;
+    timeLeft = 271;
     $("foundLog").dataset.started = "1";
     $("foundLog").innerHTML =
       `<span>${chapter.name} — find ${scene.diffs.length} differences.</span>` +
@@ -370,7 +374,7 @@ function stageShot(kind) {
     endChapter(true);
     playing = false;
   } else {
-    startChapter(18, "story");
+    startChapter(38, "story");
     found = new Set([0, 1]);
     hits = 2; clicks = 2; streak = 2; score = 225;
     timeLeft = 229;

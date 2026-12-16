@@ -1,12 +1,14 @@
-// scenes.js — the thirty-six chapters of Mirror Marigold, six books of six.
+// scenes.js — the forty-two chapters of Mirror Marigold, seven books of six.
 // Each chapter names a palette, a landmark, a crowd of props to hide the
 // differences in, and the story beat Marigold tells when the page opens.
 // Book Six, The Glasshouse Crown, was added when the mirror refused to
-// close: six finale pages with the densest crowds in the atlas.
+// close; Book Seven, The Encore Atlas, is the audience demanding one more
+// garden — guitars, turtles, owls and a grand-finale marigold court.
 
 export const BOOKS = [
   "The Garden Gate", "Harbor & Hollow", "The Clockwork Hills",
   "Sky Harbor", "The Midnight Conservatory", "The Glasshouse Crown",
+  "The Encore Atlas",
 ];
 
 const C = (book, name, diffs, seconds, sky, ground, landmark, prop, story, tip) =>
@@ -119,8 +121,26 @@ export const CHAPTERS = [
     "Marigold: The petal crown is awarded once a century. The mirror entered a rival crown.",
     "Tip: Jewels swap; points bend."),
   C(5, "The Mirror Crown", 16, 280, ["#ffe0ec", "#c98ae8"], "#6a5a9a", "castle", "crown",
-    "Professor Hoot: The true finale. Six books, thirty-six gardens, one mirror left to convince.",
+    "Professor Hoot: The crown is ours — but the crowd is chanting for an encore.",
     "Tip: Slow down. Sweep row by row."),
+  C(6, "Guitar Grove", 13, 230, ["#ffe3c2", "#ffb36a"], "#6ab85a", "treehouse", "guitar",
+    "Marigold: Book Seven! The grove band tuned up at dawn and the mirror retuned half of them.",
+    "Tip: Sound holes move; necks change colour."),
+  C(6, "Turtle Lagoon", 14, 240, ["#a8ecff", "#5ac8d8"], "#3a9a8a", "arch", "turtle",
+    "Professor Hoot: The turtles race once a year. The mirror entered a faster reflection.",
+    "Tip: Shell patterns; flippers flip."),
+  C(6, "Owl Parliament", 14, 240, ["#2a2a5a", "#5a4a8e"], "#3a4a6a", "library", "owl",
+    "Marigold: The parliament is in session and every owl is pretending to be awake.",
+    "Tip: Eyes blink shut; bow ties appear."),
+  C(6, "Comet Carnival", 15, 260, ["#1e2a5a", "#7a4a9e"], "#4a3a7a", "ferris", "star",
+    "Professor Hoot: The comets queued for the ferris wheel. One cut the line — in the mirror.",
+    "Tip: Star points; tails of light."),
+  C(6, "Sakura Shrine", 15, 260, ["#ffe8f0", "#ffb3d1"], "#8ac86a", "pagoda", "flower",
+    "Marigold: Petals fall like slow snow here, and the mirror catches them differently.",
+    "Tip: Petal colours; centres swap."),
+  C(6, "The Grand Marigold Court", 18, 300, ["#fff0d8", "#ff9eb5"], "#5ab87a", "castle", "crown",
+    "Professor Hoot: The encore finale. Seven books, forty-two gardens, eighteen secrets on one page.",
+    "Tip: Row by row, then column by column."),
 ];
 
 export const TROPHIES = [
@@ -128,7 +148,7 @@ export const TROPHIES = [
   ["Sharp Eyes", "Finish any chapter."],
   ["Bookworm", "Finish six chapters."],
   ["Halfway Hero", "Finish eighteen chapters."],
-  ["Atlas Complete", "Finish all thirty-six chapters."],
+  ["Atlas Complete", "Finish all forty-two chapters."],
   ["Perfect Page", "Finish a chapter with 100% accuracy."],
   ["No Hints Needed", "Finish a chapter without a hint."],
   ["Streak ×5", "Chain five finds in a row."],
@@ -141,11 +161,15 @@ export const TROPHIES = [
   ["Blitz Brain", "Clear a Blitz page."],
   ["Zen Master", "Finish a Zen page with no misses."],
   ["Hardcore Heart", "Clear a Hardcore page."],
-  ["Mirror Master", "Earn 108 stars — every page perfect."],
+  ["Mirror Master", "Earn 126 stars — every page perfect."],
   ["Glasshouse Guest", "Finish a Book Six chapter."],
-  ["Crown Bearer", "Finish The Mirror Crown."],
+  ["Crown Bearer", "Finish The Grand Marigold Court."],
   ["Storm Chaser", "Clear a Mirror Storm page."],
   ["Century Club", "Earn one hundred stars."],
   ["Marathon Eyes", "Clear ten Endless Trail pages."],
   ["Untouchable", "Finish a Hardcore page with 100% accuracy."],
+  ["Encore!", "Finish a Book Seven chapter."],
+  ["Owl Whisperer", "Finish Owl Parliament with no hints."],
+  ["Streak ×15", "Chain fifteen finds in a row."],
+  ["Grand Courtier", "Earn three stars on The Grand Marigold Court."],
 ];

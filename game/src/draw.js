@@ -300,6 +300,42 @@ const PROPS = {
     circle(ctx, x - s * .4, y - s * .2, s * .06, c);
     circle(ctx, x + s * .4, y - s * .2, s * .06, c);
   },
+  guitar(ctx, x, y, s, c, flip) {
+    const d = flip ? -1 : 1;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(d * .6);
+    ellipse(ctx, 0, s * .18, s * .3, s * .34, c);
+    ellipse(ctx, 0, -s * .08, s * .22, s * .24, c);
+    circle(ctx, 0, s * .02, s * .12, "#5a3a1a");
+    rect(ctx, -s * .05, -s * .52, s * .1, s * .34, "#8a5a3a");
+    rect(ctx, -s * .08, -s * .62, s * .16, s * .12, "#5a3a1a");
+    line(ctx, 0, -s * .5, 0, s * .3, "rgba(255,255,255,.8)", 1.5);
+    ctx.restore();
+  },
+  turtle(ctx, x, y, s, c, flip) {
+    const d = flip ? -1 : 1;
+    ellipse(ctx, x - d * s * .3, y + s * .3, s * .14, s * .08, "#2e9a5a", d * .5);
+    ellipse(ctx, x + d * s * .28, y + s * .3, s * .14, s * .08, "#2e9a5a", -d * .5);
+    ctx.beginPath(); ctx.arc(x, y + s * .28, s * .42, Math.PI, 0); ctx.closePath();
+    ctx.fillStyle = c; ctx.fill();
+    circle(ctx, x, y - s * .02, s * .13, "rgba(255,255,255,.55)");
+    circle(ctx, x - s * .24, y + s * .08, s * .09, "rgba(255,255,255,.55)");
+    circle(ctx, x + s * .24, y + s * .08, s * .09, "rgba(255,255,255,.55)");
+    circle(ctx, x + d * s * .46, y + s * .1, s * .13, "#7ac86a");
+    circle(ctx, x + d * s * .5, y + s * .06, s * .035, "#222");
+  },
+  owl(ctx, x, y, s, c) {
+    ellipse(ctx, x, y + s * .08, s * .32, s * .42, c);
+    ellipse(ctx, x, y + s * .2, s * .2, s * .28, "#fff3e0");
+    tri(ctx, x - s * .24, y - s * .3, s * .18, s * .22, c);
+    tri(ctx, x + s * .24, y - s * .3, s * .18, s * .22, c);
+    circle(ctx, x - s * .13, y - s * .18, s * .11, "#ffffff");
+    circle(ctx, x + s * .13, y - s * .18, s * .11, "#ffffff");
+    circle(ctx, x - s * .13, y - s * .18, s * .05, "#222");
+    circle(ctx, x + s * .13, y - s * .18, s * .05, "#222");
+    tri(ctx, x, y + s * .02, s * .12, s * .1, "#ffc93c");
+    tri(ctx, x - s * .1, y + s * .52, s * .16, s * .12, c);
+    tri(ctx, x + s * .1, y + s * .52, s * .16, s * .12, c);
+  },
 };
 
 // Landmarks stand behind the prop rows, centred, with a flag or a glow.
