@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror Marigold — spot the difference</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(1200px 700px at 50% -10%, #4a2a72 0%, #2a1748 55%, #1b0f33 100%);
+    color: #fdf6e3; padding: 14px 22px 18px;
+  }
+  header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 40px; letter-spacing: .5px; }
+  h1 .gold { color: #ffc93c; }
+  h1 .rose { color: #ff7eb6; }
+  .tagline { font-style: italic; color: #d9c8f5; font-size: 16px; }
+  .chapter-label { margin-left: auto; font-size: 17px; color: #ffe9b8; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 8px; align-items: center; }
+  .pill {
+    border: 1.5px solid rgba(255,255,255,.35); background: rgba(255,255,255,.10);
+    color: #fdf6e3; border-radius: 999px; padding: 6px 13px; font-size: 15px;
+    font-family: inherit; font-weight: bold; white-space: nowrap;
+  }
+  button.pill { cursor: pointer; }
+  button.pill:hover { filter: brightness(1.25); }
+  .pill.hot { background: #ff4f9a; border-color: #ffb3d1; font-size: 19px; padding: 7px 20px; }
+  .pill.blue { background: #2e86de; }
+  .pill.amber { background: #c9920a; }
+  .pill.plum { background: #5b3a8e; }
+  .progress { height: 10px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; }
+  .progress > div { height: 100%; width: 0%; border-radius: 99px;
+    background: linear-gradient(90deg, #2ed573, #ffc93c, #ff4f9a); transition: width .45s ease; }
+  .storybar {
+    margin-top: 10px; border: 1.5px solid rgba(255,255,255,.28); border-radius: 14px;
+    background: rgba(255,255,255,.08); padding: 10px 16px; display: flex; gap: 12px;
+    align-items: center; font-size: 16.5px;
+  }
+  .storybar .face { font-size: 30px; }
+  .storybar .tip { margin-left: auto; font-style: italic; color: #d9c8f5; font-size: 14.5px; text-align: right; }
+  .boards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 14px; }
+  .board { text-align: center; }
+  .frame {
+    border: 5px solid #f3e5c3; border-radius: 18px; overflow: hidden; line-height: 0;
+    box-shadow: 0 14px 34px rgba(0,0,0,.45); background: #87ceeb;
+  }
+  .frame.shake { animation: shake .32s ease; }
+  @keyframes shake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+  canvas.scene { width: 100%; height: auto; display: block; cursor: crosshair; }
+  .caption { font-style: italic; color: #e8dcff; margin-top: 8px; font-size: 15.5px; }
+  .log { text-align: center; margin-top: 10px; font-size: 15.5px; color: #ffe9b8; min-height: 22px; }
+  .log span { margin: 0 10px; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(16, 7, 34, .72); display: none;
+    align-items: center; justify-content: center; z-index: 9; padding: 20px;
+  }
+  .overlay.open { display: flex; }
+  .card {
+    background: linear-gradient(180deg, #3d2470, #2a1748); border: 2px solid #c9a7eb;
+    border-radius: 22px; padding: 18px 30px; max-width: 1060px; width: 100%;
+    max-height: 96vh; overflow: auto; text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,.6);
+  }
+  .card h2 { margin: 0 0 6px; font-size: 33px; }
+  .card p { color: #e8dcff; font-size: 15.5px; line-height: 1.4; margin: 4px 0; }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0; }
+  .tile {
+    border: 1.5px solid rgba(255,255,255,.3); border-radius: 14px; padding: 7px 6px;
+    background: rgba(255,255,255,.07); cursor: pointer; color: #fdf6e3; font-family: inherit;
+  }
+  .tile:hover { background: rgba(255,255,255,.16); }
+  .tile .book { font-size: 11px; letter-spacing: 1.5px; color: #ffc93c; font-weight: bold; }
+  .tile .name { font-size: 16.5px; font-weight: bold; margin: 2px 0; }
+  .tile .meta { font-size: 12.5px; color: #d9c8f5; }
+  .tile .stars { color: #ffc93c; font-size: 15px; letter-spacing: 2px; }
+  .modes { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+  .big-btn {
+    border: none; border-radius: 999px; padding: 13px 30px; font-size: 19px; font-weight: bold;
+    font-family: inherit; cursor: pointer; color: #fff;
+  }
+  .big-btn:hover { filter: brightness(1.15); }
+  .pink { background: #ff4f9a; } .sky { background: #2e86de; } .gold-btn { background: #c9920a; }
+  .small-modes { display: flex; gap: 12px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .small-btn {
+    border: 1.5px solid rgba(255,255,255,.35); background: rgba(255,255,255,.09); color: #fdf6e3;
+    border-radius: 16px; padding: 10px 22px; font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer;
+  }
+  .small-btn small { display: block; font-weight: normal; color: #d9c8f5; font-size: 12px; margin-top: 2px; }
+  .keys { color: #bfa8e8; font-size: 13.5px; margin-top: 14px; }
+  .trophy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; text-align: left; }
+  .trophy { border: 1.5px solid rgba(255,255,255,.25); border-radius: 14px; padding: 12px 14px; background: rgba(255,255,255,.06); }
+  .trophy.locked { opacity: .45; }
+  .trophy b { font-size: 16px; }
+  .trophy p { margin: 4px 0 0; font-size: 13.5px; }
+  .end-stars { font-size: 64px; color: #ffc93c; letter-spacing: 10px; margin: 6px 0; }
+  .end-stats { font-size: 19px; line-height: 1.7; color: #ffe9b8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mirror <span class="gold">Marigold</span> <span class="rose">✿</span></h1>
+  <span class="tagline">Two pictures, one garden — thirty chapters, spot every difference.</span>
+  <span class="chapter-label" id="chapterLabel"></span>
+</header>
+
+<div class="pills">
+  <span class="pill hot" id="toFind">– to find</span>
+  <span class="pill" id="foundCount">0 / 0 found</span>
+  <span class="pill" id="timer">0:00</span>
+  <span class="pill" id="score">Score 0</span>
+  <span class="pill" id="streak">Streak ×0</span>
+  <span class="pill" id="accuracy">Accuracy 100%</span>
+  <button class="pill blue" id="storyBtn">Story</button>
+  <button class="pill amber" id="hintBtn">Hint (3)</button>
+  <button class="pill plum" id="pauseBtn">Pause</button>
+  <button class="pill plum" id="soundBtn">Sound on</button>
+  <button class="pill plum" id="trophyBtn">🏆 Trophies</button>
+  <button class="pill plum" id="atlasBtn">Atlas</button>
+</div>
+<div class="progress"><div id="progressFill"></div></div>
+
+<div class="storybar">
+  <span class="face" id="guideFace">🦊</span>
+  <span id="storyText"></span>
+  <span class="tip" id="tipText"></span>
+</div>
+
+<div class="boards">
+  <div class="board">
+    <div class="frame" id="frameLeft"><canvas class="scene" id="canvasLeft" width="640" height="448"></canvas></div>
+    <div class="caption">The original picture — Marigold the fox keeps watch</div>
+  </div>
+  <div class="board">
+    <div class="frame" id="frameRight"><canvas class="scene" id="canvasRight" width="640" height="448"></canvas></div>
+    <div class="caption">The mirror twin — Professor Hoot knows something changed…</div>
+  </div>
+</div>
+<div class="log" id="foundLog"></div>
+
+<div class="overlay" id="atlasOverlay">
+  <div class="card">
+    <h2>The Mirror Marigold Atlas</h2>
+    <p>Thirty hand-drawn pictures in five books, each with a mischievous mirror twin.<br>
+    Click a difference on either picture to ring it on both. Chain finds for streak bonuses,
+    earn stars and trophies, and help Marigold &amp; Professor Hoot set every garden straight.</p>
+    <div class="grid" id="chapterGrid"></div>
+    <div class="modes">
+      <button class="big-btn pink" id="dailyBtn">✦ Daily Picture</button>
+      <button class="big-btn sky" id="endlessBtn">∞ Endless Trail</button>
+      <button class="big-btn gold-btn" id="atlasTrophyBtn">🏆 Trophies</button>
+    </div>
+    <div class="small-modes">
+      <button class="small-btn" id="blitzBtn">⚡ Blitz<small>60 seconds, double points</small></button>
+      <button class="small-btn" id="zenBtn">🍃 Zen<small>no timer, no penalties</small></button>
+      <button class="small-btn" id="hardcoreBtn">💀 Hardcore<small>1 hint, misses cost 10s</small></button>
+    </div>
+    <div class="keys">Keys: H hint · P / Space pause · Esc atlas · A trophies</div>
+  </div>
+</div>
+
+<div class="overlay" id="trophyOverlay">
+  <div class="card">
+    <h2>🏆 Trophy Cabinet</h2>
+    <p id="trophySummary"></p>
+    <div class="trophy-grid" id="trophyGrid"></div>
+    <button class="big-btn sky" id="trophyClose">Back to the hunt</button>
+  </div>
+</div>
+
+<div class="overlay" id="endOverlay">
+  <div class="card">
+    <h2 id="endTitle">Chapter complete!</h2>
+    <div class="end-stars" id="endStars">★★★</div>
+    <div class="end-stats" id="endStats"></div>
+    <p id="endStory"></p>
+    <div class="modes">
+      <button class="big-btn pink" id="nextBtn">Next chapter →</button>
+      <button class="big-btn sky" id="replayBtn">Replay</button>
+      <button class="big-btn gold-btn" id="endAtlasBtn">Atlas</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="pauseOverlay">
+  <div class="card">
+    <h2>⏸ Paused</h2>
+    <p>The garden holds its breath. Marigold is guarding your place.</p>
+    <button class="big-btn pink" id="resumeBtn">Resume</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
