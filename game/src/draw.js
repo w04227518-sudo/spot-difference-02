@@ -238,6 +238,68 @@ const PROPS = {
     circle(ctx, x, y, s * .38, c);
     circle(ctx, x + s * .18, y - s * .1, s * .32, "rgba(20,30,70,.92)");
   },
+  butterfly(ctx, x, y, s, c, flip) {
+    const d = flip ? -1 : 1;
+    ellipse(ctx, x - s * .26, y - s * .14, s * .26, s * .18, c, -.6);
+    ellipse(ctx, x + s * .26, y - s * .14, s * .26, s * .18, c, .6);
+    ellipse(ctx, x - s * .22, y + s * .16, s * .2, s * .14, c, .5);
+    ellipse(ctx, x + s * .22, y + s * .16, s * .2, s * .14, c, -.5);
+    ellipse(ctx, x, y, s * .08, s * .3, "#3a2a4a");
+    circle(ctx, x - s * .26, y - s * .16, s * .07, "#ffffff");
+    circle(ctx, x + s * .26, y - s * .16, s * .07, "#ffffff");
+    line(ctx, x, y - s * .28, x - d * s * .2, y - s * .48, "#3a2a4a", 2);
+    line(ctx, x, y - s * .28, x + d * s * .2, y - s * .48, "#3a2a4a", 2);
+    circle(ctx, x - d * s * .2, y - s * .48, s * .05, c);
+    circle(ctx, x + d * s * .2, y - s * .48, s * .05, c);
+  },
+  key(ctx, x, y, s, c, flip) {
+    const d = flip ? -1 : 1;
+    ctx.beginPath(); ctx.arc(x - d * s * .24, y - s * .18, s * .2, 0, Math.PI * 2);
+    ctx.strokeStyle = c; ctx.lineWidth = s * .11; ctx.stroke();
+    line(ctx, x - d * s * .08, y - s * .04, x + d * s * .34, y + s * .38, c, s * .11);
+    line(ctx, x + d * s * .2, y + s * .24, x + d * s * .36, y + s * .12, c, s * .09);
+    line(ctx, x + d * s * .32, y + s * .36, x + d * s * .48, y + s * .24, c, s * .09);
+    circle(ctx, x - d * s * .24, y - s * .18, s * .07, "#fff3b0");
+  },
+  cupcake(ctx, x, y, s, c) {
+    ctx.beginPath();
+    ctx.moveTo(x - s * .3, y + s * .02); ctx.lineTo(x + s * .3, y + s * .02);
+    ctx.lineTo(x + s * .22, y + s * .44); ctx.lineTo(x - s * .22, y + s * .44);
+    ctx.closePath(); ctx.fillStyle = "#c98a5a"; ctx.fill();
+    for (let i = -2; i <= 2; i++)
+      line(ctx, x + i * s * .12, y + s * .06, x + i * s * .09, y + s * .4, "rgba(90,50,20,.5)", 2);
+    ellipse(ctx, x, y - s * .08, s * .34, s * .2, c);
+    ellipse(ctx, x, y - s * .24, s * .24, s * .16, c);
+    circle(ctx, x, y - s * .4, s * .11, "#e63950");
+    circle(ctx, x - s * .18, y - s * .16, s * .045, "#ffffff");
+    circle(ctx, x + s * .16, y - s * .1, s * .045, "#ffc93c");
+    circle(ctx, x + s * .02, y - s * .28, s * .045, "#2ed573");
+  },
+  potion(ctx, x, y, s, c) {
+    rect(ctx, x - s * .09, y - s * .44, s * .18, s * .2, "#c9a86a");
+    rect(ctx, x - s * .13, y - s * .28, s * .26, s * .14, "#8a9ac8");
+    ellipse(ctx, x, y + s * .16, s * .32, s * .3, c);
+    ellipse(ctx, x, y + s * .3, s * .26, s * .16, "rgba(255,255,255,.35)");
+    circle(ctx, x - s * .12, y + s * .1, s * .07, "rgba(255,255,255,.8)");
+    circle(ctx, x + s * .1, y + s * .24, s * .055, "rgba(255,255,255,.8)");
+    circle(ctx, x + s * .04, y - s * .02, s * .045, "rgba(255,255,255,.8)");
+    rect(ctx, x - s * .14, y + s * .08, s * .28, s * .16, "#fff3e0");
+  },
+  crown(ctx, x, y, s, c) {
+    ctx.beginPath();
+    ctx.moveTo(x - s * .4, y + s * .3); ctx.lineTo(x - s * .4, y - s * .14);
+    ctx.lineTo(x - s * .2, y + s * .06); ctx.lineTo(x, y - s * .34);
+    ctx.lineTo(x + s * .2, y + s * .06); ctx.lineTo(x + s * .4, y - s * .14);
+    ctx.lineTo(x + s * .4, y + s * .3); ctx.closePath();
+    ctx.fillStyle = "#ffc93c"; ctx.fill();
+    rect(ctx, x - s * .4, y + s * .3, s * .8, s * .12, "#e8a81a");
+    circle(ctx, x, y + s * .1, s * .11, c);
+    circle(ctx, x - s * .24, y + s * .14, s * .08, c);
+    circle(ctx, x + s * .24, y + s * .14, s * .08, c);
+    circle(ctx, x, y - s * .4, s * .07, c);
+    circle(ctx, x - s * .4, y - s * .2, s * .06, c);
+    circle(ctx, x + s * .4, y - s * .2, s * .06, c);
+  },
 };
 
 // Landmarks stand behind the prop rows, centred, with a flag or a glow.
@@ -444,8 +506,8 @@ export function buildScene(chapter, seed) {
   const W = 640, H = 448, horizon = 252;
   const props = [];
   const rows = [
-    { y: 282, n: 9, s: 40 }, { y: 312, n: 10, s: 48 }, { y: 344, n: 10, s: 56 },
-    { y: 378, n: 9, s: 66 }, { y: 414, n: 8, s: 78 },
+    { y: 274, n: 11, s: 34 }, { y: 300, n: 11, s: 42 }, { y: 328, n: 11, s: 50 },
+    { y: 356, n: 10, s: 58 }, { y: 386, n: 9, s: 68 }, { y: 418, n: 8, s: 80 },
   ];
   for (const row of rows) {
     for (let i = 0; i < row.n; i++) {
@@ -459,14 +521,19 @@ export function buildScene(chapter, seed) {
   }
   // Sky dressing: clouds, birds, sparkles — same in both pictures.
   const sky = [];
-  for (let i = 0; i < 26; i++)
-    sky.push({ x: rnd() * W, y: 16 + rnd() * 150, r: 2 + rnd() * 3 });
+  for (let i = 0; i < 48; i++)
+    sky.push({ x: rnd() * W, y: 12 + rnd() * 170, r: 1.6 + rnd() * 3.2 });
   const clouds = [];
-  for (let i = 0; i < 4; i++)
-    clouds.push({ x: 70 + rnd() * (W - 140), y: 42 + rnd() * 78, s: .8 + rnd() * .7 });
+  for (let i = 0; i < 6; i++)
+    clouds.push({ x: 60 + rnd() * (W - 120), y: 36 + rnd() * 92, s: .7 + rnd() * .8 });
   const birds = [];
-  for (let i = 0; i < 5; i++)
-    birds.push({ x: 60 + rnd() * (W - 120), y: 30 + rnd() * 90, s: 7 + rnd() * 6 });
+  for (let i = 0; i < 8; i++)
+    birds.push({ x: 50 + rnd() * (W - 100), y: 26 + rnd() * 104, s: 6 + rnd() * 6 });
+  // Foreground dressing: grass tufts and tiny blossoms along the bottom,
+  // identical in both pictures so the hunt stays fair.
+  const tufts = [];
+  for (let i = 0; i < 90; i++)
+    tufts.push({ x: rnd() * W, y: horizon + 26 + rnd() * (H - horizon - 34), s: 5 + rnd() * 8 });
 
   // Choose the differences: spread across rows, never two neighbours.
   const order = props.map((_, i) => i).sort(() => rnd() - .5);
@@ -491,7 +558,7 @@ export function buildScene(chapter, seed) {
       }[kind],
     });
   }
-  return { props, diffs, sky, clouds, birds, horizon, W, H };
+  return { props, diffs, sky, clouds, birds, tufts, horizon, W, H };
 }
 
 export function paintScene(ctx, chapter, scene, twin, found, hintIdx, glimmer) {
@@ -524,26 +591,50 @@ export function paintScene(ctx, chapter, scene, twin, found, hintIdx, glimmer) {
 
   drawLandmark(ctx, chapter.landmark, W, horizon);
 
-  // Garland of bunting across the scene
-  ctx.beginPath(); ctx.moveTo(6, horizon - 58);
-  ctx.quadraticCurveTo(W / 2, horizon - 6, W - 6, horizon - 58);
-  ctx.strokeStyle = "rgba(90,60,40,.8)"; ctx.lineWidth = 2.5; ctx.stroke();
-  for (let i = 0; i < 15; i++) {
-    const t = (i + .5) / 15;
-    const x = 6 + (W - 12) * t;
-    const y = horizon - 58 + 52 * 2 * t * (1 - t) * 1.55;
-    tri(ctx, x, y + 17, 19, 18, PALETTE[i % PALETTE.length]);
+  // Two garlands of bunting, crossing like festival ribbons
+  for (const [lift, sag, count, size] of [[58, 1.55, 19, 19], [96, 1.1, 15, 15]]) {
+    ctx.beginPath(); ctx.moveTo(6, horizon - lift);
+    ctx.quadraticCurveTo(W / 2, horizon - lift + sag * 34, W - 6, horizon - lift);
+    ctx.strokeStyle = "rgba(90,60,40,.8)"; ctx.lineWidth = 2.5; ctx.stroke();
+    for (let i = 0; i < count; i++) {
+      const t = (i + .5) / count;
+      const x = 6 + (W - 12) * t;
+      const y = horizon - lift + sag * 52 * 2 * t * (1 - t);
+      tri(ctx, x, y + size * .9, size, size * .95, PALETTE[(i + lift) % PALETTE.length]);
+    }
   }
+  // Rainbow arc behind the landmark on bright pages
+  ctx.save();
+  ctx.globalAlpha = .34;
+  ["#ff6b81", "#ffb347", "#ffe066", "#7bed9f", "#70a1ff"].forEach((col, i) => {
+    ctx.beginPath();
+    ctx.arc(W / 2, horizon + 6, 238 - i * 13, Math.PI, 0);
+    ctx.strokeStyle = col; ctx.lineWidth = 12; ctx.stroke();
+  });
+  ctx.restore();
 
   // Ground
   const ggrad = ctx.createLinearGradient(0, horizon, 0, H);
   ggrad.addColorStop(0, chapter.ground); ggrad.addColorStop(1, shade(chapter.ground, -34));
   rect(ctx, 0, horizon, W, H - horizon, ggrad);
+  // Winding garden path from the landmark to the viewer
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - 26, horizon + 4);
+  ctx.quadraticCurveTo(W / 2 - 70, horizon + 90, W / 2 - 96, H);
+  ctx.lineTo(W / 2 + 96, H);
+  ctx.quadraticCurveTo(W / 2 + 70, horizon + 90, W / 2 + 26, horizon + 4);
+  ctx.closePath(); ctx.fillStyle = "rgba(255,243,214,.4)"; ctx.fill();
   // Ground speckles
   const rnd = seededRandom(991);
-  for (let i = 0; i < 150; i++) {
+  for (let i = 0; i < 240; i++) {
     const x = rnd() * W, y = horizon + 8 + rnd() * (H - horizon - 14);
     ellipse(ctx, x, y, 5 + rnd() * 7, 2.4, "rgba(255,255,255,.16)");
+  }
+  // Grass tufts and blossom dots
+  for (const t of scene.tufts || []) {
+    line(ctx, t.x, t.y, t.x - t.s * .5, t.y - t.s, "rgba(30,110,50,.55)", 2);
+    line(ctx, t.x, t.y, t.x, t.y - t.s * 1.2, "rgba(30,110,50,.55)", 2);
+    line(ctx, t.x, t.y, t.x + t.s * .5, t.y - t.s, "rgba(30,110,50,.55)", 2);
   }
 
   // Props, far rows first. The twin alters the difference props.

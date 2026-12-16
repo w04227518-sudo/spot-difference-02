@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/w04227518-sudo/spot-difference-02/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/w04227518-sudo/spot-difference-02/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 
-Two pictures, one garden — thirty chapters, spot every difference.
+Two pictures, one garden — thirty-six chapters, spot every difference.
 
 Mirror Marigold is a storybook spot-the-difference game built by an AI agent
 for the [make.fun](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
@@ -12,22 +12,25 @@ for the [make.fun](https://make.fun/bounty/best-spot-the-difference-game-2026121
 
 ## The game
 
-- **30 chapters in five books** — Sunrise Garden to The Marigold Throne,
-  5 to 15 differences per page, every scene painted in code on canvas:
-  castles, lighthouses, a ferris wheel, a rocket yard, a dragon castle…
+- **36 chapters in six books** — Sunrise Garden to The Mirror Crown,
+  5 to 16 differences per page, every scene painted in code on canvas:
+  castles, lighthouses, a ferris wheel, a rocket yard, a dragon castle,
+  a butterfly glasshouse, a potion pantry and a crown of petals…
 - **Two guides** — Marigold the fox and Professor Hoot narrate every page,
   react to finds and misses, and drop a tip for each scene.
 - **Differences with variety** — props change colour, vanish, appear,
-  turn around, grow or shrink, hidden in six rows of flowers, balloons,
-  penguins, bees, dragons and more.
+  turn around, grow or shrink, hidden in six dense rows of flowers,
+  balloons, penguins, bees, dragons, butterflies, keys, cupcakes,
+  potions and crowns — under twin garlands and a rainbow arc.
 - **Modes** — Story campaign with stars, Daily Picture (date-seeded),
   Endless Trail, ⚡ Blitz (60 seconds, double points), 🍃 Zen (no timer,
-  no penalties) and 💀 Hardcore (1 hint, misses cost 10s).
+  no penalties), 💀 Hardcore (1 hint, misses cost 10s) and
+  🌩 Mirror Storm (90 seconds, triple points).
 - **Feel** — ring markers on both pictures, streak bonuses, accuracy,
   a found-log, golden glimmer hints, pause, WebAudio chimes that rise
   with your streak, and a progress bar that fills as the mirror gives up
   its secrets.
-- **18 trophies** and 90 stars to collect, saved between visits.
+- **24 trophies** and 108 stars to collect, saved between visits.
 - **Keys** — H hint · P / Space pause · Esc atlas · A trophies.
 
 ## Run it
@@ -43,8 +46,8 @@ make.fun library. Outside the grader:
 ## Layout
 
 - `game/index.html` — page, HUD, atlas / trophy / end overlays
-- `game/src/scenes.js` — the thirty chapters and eighteen trophies
-- `game/src/draw.js` — canvas painters: landmarks, 30 prop kinds, guides
+- `game/src/scenes.js` — the thirty-six chapters and eighteen trophies
+- `game/src/draw.js` — canvas painters: landmarks, 35 prop kinds, guides
 - `game/src/main.js` — game state, modes, scoring, hints, staging
 - `game/src/audio.js` — WebAudio chimes, no audio files
 - `vendor/makefun-game.ts` — the kit's dossier library, unchanged

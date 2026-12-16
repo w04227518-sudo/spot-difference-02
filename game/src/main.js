@@ -27,7 +27,7 @@ let chapterIndex = 0;
 let chapter = CHAPTERS[0];
 let scene = null;
 let found = new Set();
-let mode = "story"; // story | daily | endless | blitz | zen | hardcore
+let mode = "story"; // story | daily | endless | blitz | zen | hardcore | storm
 let score = 0, streak = 0, bestStreak = 0, clicks = 0, hits = 0;
 let hintsLeft = 3, hintsUsed = 0, hintIdx = null, hintUntil = 0;
 let timeLeft = 0, timeTotal = 0, playing = false, paused = false;
@@ -58,8 +58,8 @@ function startChapter(index, nextMode = "story", seedOverride = null) {
   found = new Set();
   score = 0; streak = 0; bestStreak = 0; clicks = 0; hits = 0;
   hintsUsed = 0; hintIdx = null;
-  hintsLeft = mode === "hardcore" ? 1 : 3;
-  timeTotal = mode === "blitz" ? 60 : chapter.seconds;
+  hintsLeft = mode === "hardcore" || mode === "storm" ? 1 : 3;
+  timeTotal = mode === "blitz" ? 60 : mode === "storm" ? 90 : chapter.seconds;
   timeLeft = timeTotal;
   playing = true; paused = false;
   $("foundLog").innerHTML = "";
@@ -74,7 +74,8 @@ function chapterTitle() {
   if (mode === "blitz") return `⚡ Blitz · ${chapter.name}`;
   if (mode === "zen") return `🍃 Zen · ${chapter.name}`;
   if (mode === "hardcore") return `💀 Hardcore · ${chapter.name}`;
-  return `Chapter ${chapterIndex + 1} · Book ${["I", "II", "III", "IV", "V"][chapter.book]} · ${BOOKS[chapter.book]} — ${chapter.name}`;
+  if (mode === "storm") return `🌩 Mirror Storm · ${chapter.name}`;
+  return `Chapter ${chapterIndex + 1} · Book ${["I", "II", "III", "IV", "V", "VI"][chapter.book]} · ${BOOKS[chapter.book]} — ${chapter.name}`;
 }
 
 function updateHud() {
@@ -139,7 +140,7 @@ function onBoardClick(canvas, frame) {
       hits++;
       streak++;
       bestStreak = Math.max(bestStreak, streak);
-      const points = (100 + (streak - 1) * 25) * (mode === "blitz" ? 2 : 1);
+      const points = (100 + (streak - 1) * 25) * (mode === "storm" ? 3 : mode === "blitz" ? 2 : 1);
       score += points;
       playFind(streak);
       award("First Find");
@@ -160,10 +161,10 @@ function onBoardClick(canvas, frame) {
       frame.classList.remove("shake");
       void frame.offsetWidth;
       frame.classList.add("shake");
-      if (mode !== "zen") timeLeft = Math.max(0, timeLeft - (mode === "hardcore" ? 10 : 5));
+      if (mode !== "zen") timeLeft = Math.max(0, timeLeft - (mode === "hardcore" || mode === "storm" ? 10 : 5));
       $("storyText").textContent = mode === "zen"
         ? "Professor Hoot: Not there — but in Zen, the garden forgives."
-        : `Marigold: Not there! The mirror giggles. −${mode === "hardcore" ? 10 : 5}s.`;
+        : `Marigold: Not there! The mirror giggles. −${mode === "hardcore" || mode === "storm" ? 10 : 5}s.`;
       updateHud(); draw();
     }
   };
@@ -184,22 +185,27 @@ function endChapter(won) {
     award("Sharp Eyes");
     const done = Object.keys(save.stars).length;
     if (done >= 6) award("Bookworm");
-    if (done >= 15) award("Halfway Hero");
-    if (done >= 30) award("Atlas Complete");
+    if (done >= 18) award("Halfway Hero");
+    if (done >= 36) award("Atlas Complete");
     if (accuracy === 1) award("Perfect Page");
     if (hintsUsed === 0) award("No Hints Needed");
     if (mode !== "zen" && timeLeft >= timeTotal / 2) award("Speed Reader");
     if (stars === 3) award("Three-Star Garden");
     if (totalStars() >= 30) award("Star Collector");
-    if (totalStars() >= 90) award("Mirror Master");
+    if (totalStars() >= 100) award("Century Club");
+    if (totalStars() >= 108) award("Mirror Master");
+    if (chapter.book === 5) award("Glasshouse Guest");
+    if (chapterIndex === CHAPTERS.length - 1) award("Crown Bearer");
     if (mode === "daily") { award("Daily Devotee"); save.dailyDone = new Date().toDateString(); }
     if (mode === "endless") {
       save.endlessClears++;
       if (save.endlessClears >= 5) award("Endless Wanderer");
+      if (save.endlessClears >= 10) award("Marathon Eyes");
     }
     if (mode === "blitz") award("Blitz Brain");
     if (mode === "zen" && accuracy === 1) award("Zen Master");
-    if (mode === "hardcore") award("Hardcore Heart");
+    if (mode === "hardcore") { award("Hardcore Heart"); if (accuracy === 1) award("Untouchable"); }
+    if (mode === "storm") award("Storm Chaser");
     store.save(save);
     playWin();
   }
@@ -244,7 +250,7 @@ function openAtlas() {
     tile.className = "tile";
     const stars = save.stars[i] || 0;
     tile.innerHTML =
-      `<div class="book">BOOK ${["I", "II", "III", "IV", "V"][ch.book]} · ${i + 1}</div>` +
+      `<div class="book">BOOK ${["I", "II", "III", "IV", "V", "VI"][ch.book]} · ${i + 1}</div>` +
       `<div class="name">${ch.name}</div>` +
       `<div class="meta">${ch.diffs} diffs · ${fmtTime(ch.seconds)}</div>` +
       `<div class="stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>`;
@@ -266,8 +272,8 @@ function openTrophies() {
     grid.appendChild(div);
   }
   $("trophySummary").textContent =
-    `${save.trophies.length} of ${TROPHIES.length} trophies · ${totalStars()} of 90 stars · ` +
-    `${Object.keys(save.stars).length} of 30 chapters finished.`;
+    `${save.trophies.length} of ${TROPHIES.length} trophies · ${totalStars()} of 108 stars · ` +
+    `${Object.keys(save.stars).length} of 36 chapters finished.`;
   closeOverlays();
   $("trophyOverlay").classList.add("open");
 }
@@ -309,6 +315,8 @@ function wire() {
     startChapter(Math.floor(Math.random() * CHAPTERS.length), "blitz", Date.now() % 100000000);
   $("zenBtn").onclick = () => startChapter(chapterIndex, "zen");
   $("hardcoreBtn").onclick = () => startChapter(chapterIndex, "hardcore");
+  $("stormBtn").onclick = () =>
+    startChapter(Math.floor(Math.random() * CHAPTERS.length), "storm", Date.now() % 100000000);
   $("nextBtn").onclick = () => {
     if (mode === "endless") {
       endlessPage++;
@@ -341,10 +349,10 @@ function stageShot(kind) {
     playing = false;
     openAtlas();
   } else if (kind === "deep") {
-    startChapter(26, "story");
+    startChapter(35, "story");
     found = new Set([0, 1, 2]);
     hits = 3; clicks = 3; streak = 3; score = 375;
-    timeLeft = 171;
+    timeLeft = 231;
     $("foundLog").dataset.started = "1";
     $("foundLog").innerHTML =
       `<span>${chapter.name} — find ${scene.diffs.length} differences.</span>` +

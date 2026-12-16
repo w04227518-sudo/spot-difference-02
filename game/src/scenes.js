@@ -1,10 +1,12 @@
-// scenes.js — the thirty chapters of Mirror Marigold, five books of six.
+// scenes.js — the thirty-six chapters of Mirror Marigold, six books of six.
 // Each chapter names a palette, a landmark, a crowd of props to hide the
 // differences in, and the story beat Marigold tells when the page opens.
+// Book Six, The Glasshouse Crown, was added when the mirror refused to
+// close: six finale pages with the densest crowds in the atlas.
 
 export const BOOKS = [
   "The Garden Gate", "Harbor & Hollow", "The Clockwork Hills",
-  "Sky Harbor", "The Midnight Conservatory",
+  "Sky Harbor", "The Midnight Conservatory", "The Glasshouse Crown",
 ];
 
 const C = (book, name, diffs, seconds, sky, ground, landmark, prop, story, tip) =>
@@ -101,14 +103,32 @@ export const CHAPTERS = [
   C(4, "The Marigold Throne", 15, 260, ["#ffe0ec", "#ffb3d1"], "#7ec86a", "castle", "flower",
     "Professor Hoot: The final page. Every difference you ever found was practice for this garden.",
     "Tip: Everything you have learned, at once."),
+  C(5, "Butterfly Glasshouse", 13, 230, ["#d8f7e8", "#9ae8c8"], "#5ab87a", "pagoda", "butterfly",
+    "Marigold: Book Six! The glasshouse keeper swears the butterflies sign their names in wing-dust.",
+    "Tip: Wings change colour; antennae curl."),
+  C(5, "The Keykeeper's Yard", 13, 230, ["#f0e0c0", "#d8b87a"], "#8a9a6a", "cottage", "key",
+    "Professor Hoot: Every key here opens something. The mirror keys open something else.",
+    "Tip: Teeth on the keys; bows swap shapes."),
+  C(5, "Cupcake Carnival", 14, 240, ["#ffe0f0", "#ffb3d9"], "#c98ab8", "ferris", "cupcake",
+    "Marigold: The carnival bakers iced a thousand cupcakes and the mirror re-iced a few.",
+    "Tip: Sprinkles move; cherries multiply."),
+  C(5, "Potion Pantry", 14, 240, ["#2a3a6d", "#5a4a9e"], "#4a5a7a", "library", "potion",
+    "Professor Hoot: Careful — one of these bottles turns owls into footnotes.",
+    "Tip: Bubbles rise; labels change colour."),
+  C(5, "Crown of Petals", 15, 260, ["#fff0d8", "#ffd98a"], "#7ab86a", "castle", "crown",
+    "Marigold: The petal crown is awarded once a century. The mirror entered a rival crown.",
+    "Tip: Jewels swap; points bend."),
+  C(5, "The Mirror Crown", 16, 280, ["#ffe0ec", "#c98ae8"], "#6a5a9a", "castle", "crown",
+    "Professor Hoot: The true finale. Six books, thirty-six gardens, one mirror left to convince.",
+    "Tip: Slow down. Sweep row by row."),
 ];
 
 export const TROPHIES = [
   ["First Find", "Ring your very first difference."],
   ["Sharp Eyes", "Finish any chapter."],
   ["Bookworm", "Finish six chapters."],
-  ["Halfway Hero", "Finish fifteen chapters."],
-  ["Atlas Complete", "Finish all thirty chapters."],
+  ["Halfway Hero", "Finish eighteen chapters."],
+  ["Atlas Complete", "Finish all thirty-six chapters."],
   ["Perfect Page", "Finish a chapter with 100% accuracy."],
   ["No Hints Needed", "Finish a chapter without a hint."],
   ["Streak ×5", "Chain five finds in a row."],
@@ -121,5 +141,11 @@ export const TROPHIES = [
   ["Blitz Brain", "Clear a Blitz page."],
   ["Zen Master", "Finish a Zen page with no misses."],
   ["Hardcore Heart", "Clear a Hardcore page."],
-  ["Mirror Master", "Earn ninety stars — every page perfect."],
+  ["Mirror Master", "Earn 108 stars — every page perfect."],
+  ["Glasshouse Guest", "Finish a Book Six chapter."],
+  ["Crown Bearer", "Finish The Mirror Crown."],
+  ["Storm Chaser", "Clear a Mirror Storm page."],
+  ["Century Club", "Earn one hundred stars."],
+  ["Marathon Eyes", "Clear ten Endless Trail pages."],
+  ["Untouchable", "Finish a Hardcore page with 100% accuracy."],
 ];
